@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sardhana Panchkalyanak Mahotsav 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #fdf2e9; margin: 0; padding: 20px; }
+        .container { background: #ffffff; max-width: 500px; margin: auto; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 2px solid #f39c12; }
+        h2 { color: #d35400; margin-bottom: 5px; font-size: 24px; }
+        .details { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        input[type="file"], input[type="text"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .gen-btn { background: linear-gradient(to right, #f39c12, #e67e22); color: white; }
+        .gen-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        #downloadBtn { background: #27ae60; color: white; display: none; margin-top: 15px; }
+        canvas { width: 100%; border-radius: 12px; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚩 सधना पंचकल्याणक महोत्सव</h2>
+    <div class="details">
+        <b>23 फरवरी - 1 मार्च 2026</b><br>
+        आचार्य श्री भारत भूषण जी गुरुदेव का पावन सानिध्य<br>
+        स्थान: सधना (मेरठ), उत्तर प्रदेश
+    </div>
+
+    <input type="file" id="imageInput" accept="image/*">
+    <input type="text" id="nameInput" placeholder="अपना नाम यहाँ लिखें...">
+    
+    <button class="gen-btn" onclick="generateFrame()">Mera Digital Card Banayein</button>
+    
+    <canvas id="resultCanvas" width="1080" height="1080"></canvas>
+    
+    <button id="downloadBtn" onclick="downloadImage()">Gallery Mein Save Karein</button>
+</div>
+
+<script>
+    function generateFrame() {
+        const canvas = document.getElementById('resultCanvas');
+        const ctx = canvas.getContext('2d');
+        const imgInput = document.getElementById('imageInput').files[0];
+        const name = document.getElementById('nameInput').value;
+
+        if (!imgInput) {
+            alert("Bhai, pehle apni ek photo choose karein!");
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const userImg = new Image();
+            userImg.onload = function() {
+                const frameImg = new Image();
+                // ▼▼▼ APNE BLUE FRAME KA LINK YAHAN PASTE KAREIN ▼▼▼
+                frameImg.src = 'https://i.postimg.cc/V6CYcHmC/k.png'; 
+                
+                frameImg.onload = function() {
+                    // 1. Canvas Reset
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    // 2. PEHLE PHOTO DRAW KAREIN (Frame ke niche rahegi)
+                    // Blue frame ke box ke hisaab se coordinates (x, y, width, height)
+                    // Agar photo thoda idhar-udhar ho toh in numbers ko badal lena:
+                    ctx.drawImage(userImg, 385, 615, 310, 310); 
+
+                    // 3. AB FRAME DRAW KAREIN (Overlay)
+                    ctx.drawImage(frameImg, 0, 0, 1080, 1080);
+
+                    // 4. NAAM LIKHEIN
+                    if (name) {
+                        ctx.fillStyle = "white"; 
+                        ctx.font = "bold 42px Arial";
+                        ctx.textAlign = "center";
+                        // Naam ki position (x=center, y=box ke thoda niche)
+                        ctx.fillText(name, 540, 835); 
+                    }
+
+                    canvas.style.display = "block";
+                    document.getElementById('downloadBtn').style.display = "block";
+                    window.scrollTo(0, document.body.scrollHeight);
+                };
+            };
+            userImg.src = e.target.result;
+        }
+        reader.readAsDataURL(imgInput);
+    }
+
+    function downloadImage() {
+        const canvas = document.getElementById('resultCanvas');
+        const link = document.createElement('a');
+        link.download = 'Sardhana-Panchkalyanak-2026.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+</script>
+
+</body>
+</html>
